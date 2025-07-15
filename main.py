@@ -411,7 +411,8 @@ class MemberManagementApp(QMainWindow):
                         'grade': row.get('お子様の学年', ''),
                         'child_phrase': row.get('高等部二年生保護者の皆様へご挨拶', ''),
                         'parent_phrase': row.get('お住まいの地域', ''),
-                        'photo_url': row.get('お子様と回答者の写真', '')
+                        'photo_url': row.get('お子様と回答者の写真', ''),
+                        'next_year_candidate': row.get('現在高等部2年のお子さんの学年での保護者委員経験について伺います。', ''),
                     }
                     self.data.append(processed_row)
 
@@ -1003,6 +1004,10 @@ class MemberManagementApp(QMainWindow):
         if item['parent_phrase']:
             texts.append("")
             texts.append(f"お住まいの地域: {item['parent_phrase']}")
+        if item['next_year_candidate']:
+            # texts.append("")
+            texts.append(f"委員年度: {item['next_year_candidate']}")
+
 
         # スタイルに最大幅を設定して、テキストが枠からはみ出さないようにする
         text_style = ParagraphStyle(
